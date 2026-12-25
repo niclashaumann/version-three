@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .bar{display:none;align-items:center;gap:36px;font-size:16px}.bar a,footer>div a{padding:10px 0}
 .theme{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
 .theme button{font:400 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif;letter-spacing:0;font-variant-caps:normal;border:0;border-radius:5px;padding:0 14px;min-height:38px;cursor:pointer;background:transparent;color:var(--mute);transition:background-color .25s ease,color .25s ease}
-.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}@media (hover:hover){.theme button:hover{background:var(--acc);color:#161615}}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.theme button[aria-pressed=true]{cursor:default}@media (hover:hover){.theme button[aria-pressed=false]:hover{background:var(--acc);color:#161615}}
 .burger{background:none;border:0;padding:18px 0 18px 22px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px}
 .burger span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .3s ease}
 .open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
@@ -75,7 +75,7 @@ footer{padding-bottom:32px}footer .links{display:flex;gap:32px}footer .row{flex:
 </style>
 </head>
 <body id="top">
-<div class="top"><a class="logo" href="#top" aria-label="Niclas Haumann, home"><svg viewBox="-40 -40 950 1366" aria-hidden="true"><path d="M0 0L791.834 713.521V0Z M869.478 1285.14L78.3133 571.62V1285.14Z" fill="currentColor" stroke="currentColor" stroke-width="80" stroke-linejoin="round"/></svg></a><nav class="bar sc" aria-label="Main"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></nav><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+<div class="top"><a class="logo" href="#top" aria-label="Niclas Haumann, home"><svg viewBox="-40 -40 950 1366" aria-hidden="true"><path d="M0 0L791.834 713.521V0Z M869.478 1285.14L78.3133 571.62V1285.14Z" fill="currentColor" stroke="currentColor" stroke-width="80" stroke-linejoin="round"/></svg></a><nav class="bar sc" aria-label="Main"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a></nav><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
 <div class="menu" id="menu"><nav aria-label="Menu"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a></nav><div class="row"><p class="sc clock">Copenhagen <span class="num"><span data-h></span><span class="blink">:</span><span data-m></span></span></p><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></div></div>
 <main>
 <header><h1><span class="rise">Hi,</span> <span class="rise" style="animation-delay:90ms">I’m</span> <span class="rise" style="animation-delay:180ms">Niclas.</span></h1><p class="rise" style="animation-delay:300ms">6+ years shaping products, with hands-on experience across the whole lifecycle.</p><div class="rise" style="animation-delay:380ms"><a class="btn" href="https://www.linkedin.com/in/niclashaumann">Connect on LinkedIn</a></div></header>
@@ -87,9 +87,10 @@ footer{padding-bottom:32px}footer .links{display:flex;gap:32px}footer .row{flex:
 <footer class="sc"><div class="links"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a></div><div class="row"><p class="sc clock">Copenhagen <span class="num"><span data-h></span><span class="blink">:</span><span data-m></span></span></p><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></div></footer>
 <script>
 (function(){
-var r=document.documentElement,q=function(s){return document.querySelectorAll(s)},burger=document.querySelector('.burger');
+var r=document.documentElement,q=function(s){return document.querySelectorAll(s)},burger=document.querySelector('.burger'),sys=matchMedia('(prefers-color-scheme: dark)');
 function paint(){q('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===r.dataset.theme))})}
-q('[data-set]').forEach(function(b){b.addEventListener('click',function(){r.dataset.theme=b.dataset.set;try{localStorage.setItem('theme',b.dataset.set)}catch(e){}paint()})});paint();
+q('[data-set]').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.set;r.dataset.theme=t;try{if(t===(sys.matches?'dark':'light'))localStorage.removeItem('theme');else localStorage.setItem('theme',t)}catch(e){}paint()})});paint();
+sys.addEventListener('change',function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t){r.dataset.theme=sys.matches?'dark':'light';paint()}});
 function menu(o){r.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o))}
 burger.addEventListener('click',function(){menu(!r.classList.contains('open'))});
 q('.menu a,.logo').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
