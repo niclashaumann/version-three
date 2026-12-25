@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niclas Haumann</title>
+<meta name="description" content="6+ years shaping products, with hands-on experience across the whole lifecycle.">
+<meta property="og:title" content="Niclas Haumann">
+<meta property="og:description" content="6+ years shaping products, with hands-on experience across the whole lifecycle.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})()</script>
+<style>
+@font-face{font-family:Newsreader;src:url(newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#f4f3ef;--ink:#161615;--mute:#6f6c66;--line:#d9d6cf;--acc:#b48c74;--nav:56px;--pad:18px;--small:15px;color-scheme:light}
+[data-theme=dark]{--bg:#121211;--ink:#ecebe6;--mute:#8f8b84;--line:#2b2a27;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.5 Newsreader,Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,li{margin:0;padding:0;font-weight:inherit;list-style:none}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:transparent;transition:text-decoration-color .25s ease}
+a:hover{color:var(--acc);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ul{text-decoration-color:currentColor}
+.sc,h2{font-variant-caps:all-small-caps;letter-spacing:.06em;font-size:var(--small)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:var(--nav);padding:0 var(--pad);box-sizing:border-box;background:var(--bg)}
+.logo{display:flex;padding:9px 12px 9px 0}.logo svg{height:26px;width:18px;display:block}
+.bar{display:none;align-items:center;gap:36px;font-size:16px}.bar a,footer>div a{padding:10px 0}
+.theme{display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}
+.theme button{font:400 13px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif;letter-spacing:0;font-variant-caps:normal;border:0;border-radius:5px;padding:0 14px;min-height:38px;cursor:pointer;background:transparent;color:var(--mute)}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.burger{background:none;border:0;padding:18px 0 18px 22px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .3s ease}
+.open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}.open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{position:fixed;inset:var(--nav) 0 0;z-index:4;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow-y:auto;padding:24px var(--pad) 28px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.open .menu{opacity:1;visibility:visible}.open body{overflow:hidden}
+.menu nav{font-size:clamp(44px,15vw,58px);line-height:1.08;letter-spacing:-.02em}.menu nav a{display:block;padding:6px 0;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding:0 var(--pad) 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:24px;scroll-snap-align:start}
+h1{font-size:clamp(56px,18.5vw,72px);line-height:.95;letter-spacing:-.03em}h1 span{display:inline-block}
+header p{font-size:21px;line-height:1.4}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif}
+.btn span{display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.btn span+span{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;transform:translateY(100%)}
+.btn:hover{color:var(--bg)}.btn:hover span:first-child{transform:translateY(-140%)}.btn:hover span+span{transform:none}
+section{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding:40px var(--pad) 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:20px;scroll-snap-align:start}
+.body{display:flex;flex-direction:column;gap:20px;min-width:0}.body>p{max-width:680px}
+.body>.lead{font-size:26px;line-height:1.25;letter-spacing:-.005em;text-indent:1em;max-width:1080px}
+li{display:flex;flex-direction:column-reverse;padding:12px 0}
+.brands{margin-top:28px}.brands>p{margin-bottom:10px}
+.mask{overflow:hidden;font-size:24px;line-height:1.3;margin:0 calc(var(--pad)*-1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq{display:flex;width:max-content;animation:marq 60s linear infinite}.marq>div{display:flex;padding:6px 0}.marq a{padding-right:40px;white-space:nowrap}
+.mask:hover .marq,.mask:focus-within .marq{animation-play-state:paused}
+#contact{min-height:calc(100vh - var(--nav) - 74px);min-height:calc(100svh - var(--nav) - 74px)}
+footer{padding:0 var(--pad) 28px;display:flex;justify-content:space-between;align-items:center;gap:14px}footer .links{display:none}footer .row{flex:1}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.js section h2,.js .body>*{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js section[data-in] h2,.js section[data-in] .body>*{opacity:1;transform:none}
+.js section[data-in] .body>:nth-child(1){transition-delay:.12s}.js section[data-in] .body>:nth-child(2){transition-delay:.24s}.js section[data-in] .body>:nth-child(3){transition-delay:.36s}
+.blink{animation:blink 2s steps(1) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(.3em)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes blink{50%{opacity:.2}}
+@media (min-width:900px){
+:root{--nav:70px;--pad:24px;--small:16px}
+body{font-size:21px}.logo svg{height:30px;width:21px}.bar{display:flex}.burger,.menu{display:none}
+header{padding-bottom:72px}h1{font-size:clamp(104px,11.67vw,168px);line-height:.9;letter-spacing:-.035em;margin-bottom:16px}header p{font-size:24px;max-width:570px}
+section{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:24px;align-content:center;padding:56px var(--pad)}h2{padding-top:.55em}.body{grid-column:2/span 5;gap:28px}
+.body>.lead{font-size:44px;text-indent:1.5em}
+li{display:grid;grid-template-columns:9em 1fr;column-gap:24px;padding:6px 0}li .sc{font-size:21px;padding-top:.15em}
+.brands{margin-top:40px}.mask{font-size:32px;margin:0}.marq a{padding-right:64px}
+footer{padding-bottom:32px}footer .links{display:flex;gap:32px}footer .row{flex:none;gap:24px}
+}
+@media (max-height:560px){html{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js section h2,.js .body>*{opacity:1;transform:none}.mask{overflow-x:auto}}
+</style>
+</head>
+<body id="top">
+<div class="top"><a class="logo" href="#top" aria-label="Niclas Haumann, home"><svg viewBox="-40 -40 950 1366" aria-hidden="true"><path d="M0 0L791.834 713.521V0Z M869.478 1285.14L78.3133 571.62V1285.14Z" fill="currentColor" stroke="currentColor" stroke-width="80" stroke-linejoin="round"/></svg></a><nav class="bar sc" aria-label="Main"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></nav><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+<div class="menu" id="menu"><nav aria-label="Menu"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a></nav><div class="row"><p class="sc clock">Copenhagen <span class="num"><span data-h></span><span class="blink">:</span><span data-m></span></span></p><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></div></div>
+<main>
+<header><h1><span class="rise">Hi,</span> <span class="rise" style="animation-delay:90ms">I’m</span> <span class="rise" style="animation-delay:180ms">Niclas.</span></h1><p class="rise" style="animation-delay:300ms">6+ years shaping products, with hands-on experience across the whole lifecycle.</p><div class="rise" style="animation-delay:380ms"><a class="btn" href="https://www.linkedin.com/in/niclashaumann"><span>Connect on LinkedIn</span><span aria-hidden="true">Connect on LinkedIn</span></a></div></header>
+<section id="experiment"><h2>Experiment</h2><div class="body"><p class="lead">This website is an experiment in using AI in my work and everyday life.</p><p>AI has become one of my main tools as a product manager, from the first spark of an idea to launch, which this site is evidence of. I’ll likely change it as I learn more and more, so this may very well be the last time you see it looking like this.</p></div></section>
+<section id="about"><h2>About me</h2><div class="body"><p class="lead">I set the direction from insights and lead design, engineering and business to measurable outcomes.</p><p>Today I lead product strategy and operations for Whistleblower Software at Formalize, a whistleblowing system used by over 5,000 companies and 5 million employees worldwide.</p><p>Before that, I spent 4+ years at NoA Ignite running end-to-end digital projects and the client relationships around them, after starting out in marketing and customer service.</p></div></section>
+<section id="experience"><h2>Experience</h2><div class="body"><ol><li><span class="sc num">2025–now</span><span>Product Manager, Formalize</span></li><li><span class="sc num">2022–2025</span><span>Delivery Manager, NoA Ignite</span></li><li><span class="sc num">2021–2022</span><span>Junior Delivery Manager, NoA Ignite</span></li><li><span class="sc num">2019–2021</span><span>Marketing Student Assistant, Alm. Brand</span></li><li><span class="sc num">2016–2019</span><span>Dispatch &amp; Customer Service, Bycyklen</span></li></ol><div class="brands"><p class="sc">Brands I’ve worked with</p><nav class="mask" aria-label="Brands I’ve worked with"><div class="marq"><div><a href="https://www.almbrand.dk">Alm.&nbsp;Brand</a><a href="https://bycyklen.dk">Bycyklen</a><a href="https://www.danskmetal.dk">Dansk&nbsp;Metal</a><a href="https://formalize.com">Formalize</a><a href="https://www.kemp-lauritzen.dk">Kemp &amp;&nbsp;Lauritzen</a><a href="https://www.okq8.se">OKQ8</a><a href="https://nuuday.dk">TDC&nbsp;Brands</a><a href="https://www.tivoli.dk">Tivoli</a><a href="https://vimla.se">Vimla</a><a href="https://www.wineandbarrels.com">Wineandbarrels</a></div><div aria-hidden="true"><a tabindex="-1" href="https://www.almbrand.dk">Alm.&nbsp;Brand</a><a tabindex="-1" href="https://bycyklen.dk">Bycyklen</a><a tabindex="-1" href="https://www.danskmetal.dk">Dansk&nbsp;Metal</a><a tabindex="-1" href="https://formalize.com">Formalize</a><a tabindex="-1" href="https://www.kemp-lauritzen.dk">Kemp &amp;&nbsp;Lauritzen</a><a tabindex="-1" href="https://www.okq8.se">OKQ8</a><a tabindex="-1" href="https://nuuday.dk">TDC&nbsp;Brands</a><a tabindex="-1" href="https://www.tivoli.dk">Tivoli</a><a tabindex="-1" href="https://vimla.se">Vimla</a><a tabindex="-1" href="https://www.wineandbarrels.com">Wineandbarrels</a></div></div></nav></div></div></section>
+<section id="contact"><h2>Let’s talk</h2><div class="body"><p class="lead">The easiest way to reach me is on <a class="ul" href="https://www.linkedin.com/in/niclashaumann">LinkedIn</a> or <a class="ul" href="mailto:niclashaumann@icloud.com">mail</a>.</p></div></section>
+</main>
+<footer class="sc"><div class="links"><a href="#experiment">Experiment</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#contact">Let’s talk</a></div><div class="row"><p class="sc clock">Copenhagen <span class="num"><span data-h></span><span class="blink">:</span><span data-m></span></span></p><div class="theme" role="group" aria-label="Colour theme"><button type="button" data-set="light">Light</button><button type="button" data-set="dark">Dark</button></div></div></footer>
+<script>
+(function(){
+var r=document.documentElement,q=function(s){return document.querySelectorAll(s)},burger=document.querySelector('.burger');
+function paint(){q('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===r.dataset.theme))})}
+q('[data-set]').forEach(function(b){b.addEventListener('click',function(){r.dataset.theme=b.dataset.set;try{localStorage.setItem('theme',b.dataset.set)}catch(e){}paint()})});paint();
+function menu(o){r.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o))}
+burger.addEventListener('click',function(){menu(!r.classList.contains('open'))});
+q('.menu a,.logo').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+matchMedia('(min-width:900px)').addEventListener('change',function(){menu(false)});
+function tick(){var t=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit'}).split(':');q('[data-h]').forEach(function(e){e.textContent=t[0]});q('[data-m]').forEach(function(e){e.textContent=t[1]})}
+tick();setInterval(tick,30000);
+if(!window.IntersectionObserver){q('section').forEach(function(s){s.dataset.in=''});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.dataset.in=''})},{threshold:.2});q('section').forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
