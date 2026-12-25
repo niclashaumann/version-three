@@ -40,9 +40,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 header{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding:0 var(--pad) 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:24px;scroll-snap-align:start}
 h1{font-size:clamp(56px,18.5vw,72px);line-height:.95;letter-spacing:-.03em}h1 span{display:inline-block}
 header p{font-size:21px;line-height:1.4}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif}
-.btn span{display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.btn span+span{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;transform:translateY(100%)}
-.btn:hover{color:var(--bg)}.btn:hover span:first-child{transform:translateY(-140%)}.btn:hover span+span{transform:none}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font:400 15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif;transition:background-color .25s ease,color .25s ease}
+.btn span{display:block;line-height:48px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.btn span+span{position:absolute;inset:0;display:flex;align-items:center;padding:0 22px;transform:translateY(100%)}
+.btn:hover{color:var(--bg)}@media (hover:hover){.btn:hover{background:var(--acc);color:#161615}.btn:hover span:first-child{transform:translateY(-100%)}.btn:hover span+span{transform:none}}
 section{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding:40px var(--pad) 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:20px;scroll-snap-align:start}
 .body{display:flex;flex-direction:column;gap:20px;min-width:0}.body>p{max-width:680px}
 .body>.lead{font-size:26px;line-height:1.25;letter-spacing:-.005em;text-indent:1em;max-width:1080px}
